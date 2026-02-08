@@ -1,0 +1,24 @@
+.btn-shuffle {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(14px, 4vw, 16px);
+    padding: 10px 28px;
+    border: none;
+    border-radius: 50px;
+    background: #1a1a1a;
+    color: #f5f2ed;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    width: fit-content;
+}
+
+.btn-shuffle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.btn-shuffle:active {
+    transform: scale(0.97);
+}

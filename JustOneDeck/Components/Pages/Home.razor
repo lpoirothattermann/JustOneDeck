@@ -1,0 +1,33 @@
+﻿@page "/"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@inject WordListService WordListService
+
+@using System.Globalization
+@using JustOneDeck.Models
+@using JustOneDeck.Service
+
+<PageTitle>Home</PageTitle>
+
+<div id="deck">
+    <CardWidget Card="Card"/>
+    <NextCardButtonWidget @onclick="NewCard"></NextCardButtonWidget>
+</div>
+
+@code {
+    public required Card Card;
+
+    protected override void OnInitialized() => NewCard();
+    
+    private void NewCard()
+    {
+        Console.WriteLine($"[{DateTime.Now.ToString(CultureInfo.InvariantCulture)}] NewCard");
+        var pickedWords = WordListService.Get5Words();
+
+        Card = new Card(
+            new CardWord(pickedWords[0]),
+            new CardWord(pickedWords[1]),
+            new CardWord(pickedWords[2]),
+            new CardWord(pickedWords[3]),
+            new CardWord(pickedWords[4]));
+    }
+}

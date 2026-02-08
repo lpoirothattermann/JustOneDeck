@@ -1,0 +1,6 @@
+<button @onclick="OnClick" class="btn-shuffle">Carte suivante</button>
+
+@code {
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnClick { get; set; }
+}

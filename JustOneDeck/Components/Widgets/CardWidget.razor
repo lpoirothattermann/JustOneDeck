@@ -1,0 +1,29 @@
+@using JustOneDeck.Models
+
+<div class="card">
+    <div class="row">
+        <span class="number">1</span>
+        <div class="word-box"><span class='word @(Fading ? "fade" : "" )'>@Card.FirstWord.Word</span></div>
+    </div>
+    <div class="row">
+        <span class="number">2</span>
+        <div class="word-box"><span class='word @(Fading ? "fade" : "" )'>@Card.SecondWord.Word</span></div>
+    </div>
+    <div class="row">
+        <span class="number">3</span>
+        <div class="word-box"><span class='word @(Fading ? "fade" : "" )'>@Card.ThirdWord.Word</span></div>
+    </div>
+    <div class="row">
+        <span class="number">4</span>
+        <div class="word-box"><span class='word @(Fading ? "fade" : "" )'>@Card.FourthWord.Word</span></div>
+    </div>
+    <div class="row">
+        <span class="number">5</span>
+        <div class="word-box"><span class='word @(Fading ? "fade" : "" )'>@Card.FifthWord.Word</span></div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public required Card Card { get; set; }
+    [Parameter] public required bool Fading { get; set; }
+}
